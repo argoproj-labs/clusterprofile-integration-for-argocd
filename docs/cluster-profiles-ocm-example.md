@@ -262,7 +262,7 @@ helm repo add argo https://argoproj.github.io/argo-helm
 helm repo update argo
 helm upgrade --install argocd argo/argo-cd \
   --version 10.4.0 \
-  --set global.image.tag=v3.5.1 \
+  --set global.image.tag=v3.5.13 \
   --namespace argocd \
   --create-namespace \
   --wait
