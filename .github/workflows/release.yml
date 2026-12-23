@@ -61,7 +61,7 @@ jobs:
     env:
       RELEASE_TAG: ${{ needs.prepare-release.outputs.tag_name }}
       TRIVY_IGNORE_UNFIXED: 'false'
-      TRIVY_IGNOREFILE: /dev/null
+      TRIVY_IGNOREFILE: .github/trivyignore.yaml
     steps:
       - name: Set up release build
         id: prepare

@@ -1,0 +1,12 @@
+# Exceptions to the release image vulnerability gate in workflows/release.yml.
+# Limit each entry to one package version, explain why the image is not
+# affected, and set an expiry date so that the exception is reviewed.
+vulnerabilities:
+  - id: CVE-2026-37236
+    purls:
+      - pkg:golang/github.com/grpc-ecosystem/grpc-gateway@v1.16.0
+    expired_at: 2027-03-31
+    statement: >-
+      The flaw is in ServeMux.ServeHTTP. Argo CD's util/grpc package imports
+      grpc-gateway, but the controller does not serve a gateway and the linker
+      drops ServeMux from the binary. No fixed v1 release exists.
